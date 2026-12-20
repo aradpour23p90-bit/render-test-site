@@ -2,25 +2,55 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101321"><title>Render Test Site</title>
+<meta name="theme-color" content="#101321"><title>دوز آنلاین ۳×۳</title>
 <style>
-:root{color-scheme:dark;--bg:#101321;--card:#191f33;--text:#f4f6ff;--muted:#aab2ca;--accent:#8b7cff}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 20% 10%,#29234d 0,transparent 35%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}
-main{width:min(100%,620px);padding:36px;border:1px solid #ffffff18;border-radius:26px;background:var(--card);box-shadow:0 24px 80px #0006}
-.tag{display:inline-block;padding:7px 12px;border-radius:30px;background:#8b7cff22;color:#b9b0ff;font-size:13px}
-h1{font-size:clamp(28px,6vw,42px);margin:22px 0 12px}p{color:var(--muted);line-height:2}
-.status{display:flex;align-items:center;gap:10px;margin:26px 0;padding:16px;border-radius:16px;background:#ffffff09}
-.dot{width:10px;height:10px;border-radius:50%;background:#48d597;box-shadow:0 0 14px #48d597}
-.actions{display:flex;flex-wrap:wrap;gap:12px}button{border:0;border-radius:13px;padding:13px 18px;font:inherit;cursor:pointer;background:var(--accent);color:white}button.secondary{background:#ffffff12}.count{margin-top:20px;color:var(--muted);font-size:14px}footer{margin-top:30px;color:#77809b;font-size:12px}
+:root{color-scheme:dark;--bg:#0d1020;--panel:#171c31;--panel2:#202743;--text:#f4f5ff;--muted:#aab1c9;--accent:#8b7cff;--cyan:#4bd6c3;--line:#ffffff18}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:22px;background:radial-gradient(circle at 15% 0%,#302653 0,transparent 34%),radial-gradient(circle at 90% 90%,#153b42 0,transparent 28%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;display:grid;place-items:center}
+main{width:min(100%,520px)}.head{text-align:center;margin:10px 0 22px}.logo{font-size:38px}.head h1{font-size:clamp(25px,6vw,34px);margin:8px 0}.head p{color:var(--muted);font-size:14px;line-height:1.9;margin:0}
+.panel{background:#171c31eF;border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 20px 70px #0005}
+label{display:block;color:var(--muted);font-size:13px;margin:0 0 8px}input{width:100%;background:#0e1325;border:1px solid var(--line);border-radius:13px;padding:14px;color:var(--text);font:inherit;outline:none;margin-bottom:15px}input:focus{border-color:var(--accent)}
+button{border:0;border-radius:13px;padding:14px 16px;font:inherit;font-weight:bold;cursor:pointer;background:var(--accent);color:white;transition:.15s}button:active{transform:scale(.98)}button:disabled{opacity:.45;cursor:not-allowed}.wide{width:100%}.secondary{background:#ffffff12;color:var(--text)}.row{display:flex;gap:10px}.row>*{flex:1}
+.hidden{display:none!important}.status{background:#ffffff09;border-radius:14px;padding:13px;text-align:center;margin:15px 0;color:var(--muted);font-size:14px;line-height:1.8}.status strong{color:var(--text)}
+.players{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}.player{background:#ffffff09;border:1px solid transparent;border-radius:14px;padding:12px;text-align:center}.player.active{border-color:var(--accent);background:#8b7cff18}.player b{display:block;font-size:20px;margin-bottom:4px}.player small{color:var(--muted)}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:18px auto;max-width:350px}.cell{aspect-ratio:1;background:#252d49;border:1px solid #ffffff12;border-radius:17px;font-size:clamp(42px,12vw,66px);font-weight:bold;display:grid;place-items:center;color:var(--text);padding:0}.cell.x{color:#a99cff}.cell.o{color:var(--cyan)}.cell.win{background:#35504f;border-color:var(--cyan)}
+.actions{display:flex;gap:10px;flex-wrap:wrap}.actions button{flex:1;min-width:130px}.note{text-align:center;color:#828ba7;font-size:12px;margin:16px 0 0;line-height:1.8}
+#shareLink{direction:ltr;text-align:left;font-size:12px}.pill{display:inline-block;background:#8b7cff22;color:#c5bdff;padding:6px 11px;border-radius:30px;font-size:12px;margin-bottom:12px}
+@media(max-width:390px){.panel{padding:16px}.row{flex-direction:column}.row button{width:100%}}
 </style></head>
 <body><main>
-<span class="tag">اولین تست انتشار</span><h1>سایت با موفقیت ساخته شد؟ 🚀</h1>
-<p>این یک صفحه آزمایشی است تا اتصال GitHub به Render و انتشار خودکار سایت را بررسی کنیم.</p>
-<div class="status"><span class="dot"></span><span>صفحه بارگذاری شده و JavaScript فعال است.</span></div>
-<div class="actions"><button id="clickBtn">کلیک کن</button><button class="secondary" id="themeBtn">تغییر رنگ صفحه</button></div>
-<div class="count" id="count">تعداد کلیک‌ها: ۰</div><footer>Render Test Site · HTML / CSS / JavaScript</footer>
-</main><script>
-let clicks=0,alt=false;const count=document.getElementById('count');
-document.getElementById('clickBtn').addEventListener('click',()=>{clicks++;count.textContent='تعداد کلیک‌ها: '+new Intl.NumberFormat('fa-IR').format(clicks)});
-document.getElementById('themeBtn').addEventListener('click',()=>{alt=!alt;document.documentElement.style.setProperty('--accent',alt?'#20b8a6':'#8b7cff');document.body.style.background=alt?'radial-gradient(circle at 80% 10%,#16433f 0,transparent 38%),#101321':'radial-gradient(circle at 20% 10%,#29234d 0,transparent 35%),#101321'});
+<header class="head"><div class="logo">⭕ ❌</div><h1>دوز آنلاین ۳×۳</h1><p>اتاق بساز، لینک رو برای دوستت بفرست و آنلاین بازی کن.</p></header>
+<section class="panel" id="lobby">
+<span class="pill">بازی دونفره آنلاین</span>
+<label for="name">اسم بازیکن</label><input id="name" maxlength="18" placeholder="مثلاً آراد">
+<div class="row"><button id="create">ساخت اتاق جدید</button><button class="secondary" id="join">ورود به اتاق</button></div>
+<p class="note">برای بازی، یکی اتاق می‌سازه و لینک دعوت رو برای نفر دوم می‌فرسته.</p>
+</section>
+<section class="panel hidden" id="game">
+<div class="row" style="align-items:center"><span class="pill" id="roomLabel">اتاق</span><button class="secondary" id="copy" style="padding:9px 12px;font-size:13px">کپی لینک دعوت</button></div>
+<div class="status" id="status">در حال اتصال...</div>
+<div class="players"><div class="player" id="px"><b>❌ X</b><small id="xname">منتظر...</small></div><div class="player" id="po"><b>⭕ O</b><small id="oname">منتظر...</small></div></div>
+<div class="board" id="board"></div>
+<div class="actions"><button class="secondary" id="rematch">شروع دوباره</button><button class="secondary" id="leave">خروج از اتاق</button></div>
+<p class="note">نوبت‌ها به‌صورت زنده برای هر دو بازیکن همگام می‌شود.</p>
+</section>
+</main>
+<script src="/socket.io/socket.io.js"></script><script>
+const $=id=>document.getElementById(id);let socket,roomId=null,myMark=null,lastState=null;
+const urlRoom=new URLSearchParams(location.search).get('room');if(urlRoom)$('join').textContent='ورود به اتاق دعوت';
+function showGame(){ $('lobby').classList.add('hidden');$('game').classList.remove('hidden'); }
+function showLobby(){ $('game').classList.add('hidden');$('lobby').classList.remove('hidden'); }
+function connect(){if(!socket){socket=io();socket.on('connect_error',()=>{$('status').textContent='اتصال برقرار نشد؛ صفحه را تازه‌سازی کن.'});socket.on('roomState',render);socket.on('errorMessage',m=>alert(m));socket.on('roomClosed',()=>{$('status').textContent='بازیکن دیگر از اتاق خارج شد.';});}return socket;}
+function enter(id){roomId=id;connect().emit('joinRoom',{roomId:id,name:$('name').value.trim()||'بازیکن'});showGame();$('roomLabel').textContent='کد اتاق: '+id;}
+$('create').onclick=()=>{connect().emit('createRoom',{name:$('name').value.trim()||'بازیکن'},res=>{if(res&&res.roomId){myMark='X';enter(res.roomId);history.replaceState({},'', '?room='+res.roomId);}})};
+$('join').onclick=()=>{const id=urlRoom||prompt('کد اتاقی که دوستت فرستاده را وارد کن:');if(id)enter(id.trim().toUpperCase());};
+$('copy').onclick=async()=>{const link=location.origin+'/?room='+roomId;try{await navigator.clipboard.writeText(link);$('copy').textContent='کپی شد ✓';}catch(e){prompt('لینک دعوت:',link)}};
+$('leave').onclick=()=>{if(socket&&roomId)socket.emit('leaveRoom',{roomId});roomId=null;myMark=null;history.replaceState({},'','/');showLobby();};
+$('rematch').onclick=()=>{if(roomId)socket.emit('restartGame',{roomId});};
+function render(s){lastState=s;myMark=s.you||myMark;$('xname').textContent=s.players.X||'منتظر بازیکن...';$('oname').textContent=s.players.O||'منتظر بازیکن...';$('px').classList.toggle('active',s.turn==='X'&&!s.winner);$('po').classList.toggle('active',s.turn==='O'&&!s.winner);
+let msg=s.players.O?('شما '+(myMark||'؟')+' هستید · '+(s.winner?(s.winner==='draw'?'بازی مساوی شد!':'برنده: '+s.players[s.winner]):(s.turn===myMark?'نوبت شماست':'نوبت حریف است'))):'منتظر ورود دوستت هستیم؛ لینک دعوت را بفرست.';
+$('status').innerHTML='<strong>'+msg+'</strong>';
+$('board').innerHTML='';s.board.forEach((v,i)=>{const b=document.createElement('button');b.className='cell '+(v?v.toLowerCase():'')+(s.winningLine&&s.winningLine.includes(i)?' win':'');b.textContent=v==='X'?'×':v==='O'?'○':'';b.disabled=!!v||!!s.winner||s.turn!==myMark||!s.players.O;b.onclick=()=>socket.emit('makeMove',{roomId,index:i});$('board').appendChild(b);});
+$('rematch').disabled=!s.players.O;
+}
+if(urlRoom){$('name').value='بازیکن';}
 </script></body></html>
