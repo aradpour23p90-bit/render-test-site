@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101321"><title>Render Test Site</title>
+<style>
+:root{color-scheme:dark;--bg:#101321;--card:#191f33;--text:#f4f6ff;--muted:#aab2ca;--accent:#8b7cff}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 20% 10%,#29234d 0,transparent 35%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}
+main{width:min(100%,620px);padding:36px;border:1px solid #ffffff18;border-radius:26px;background:var(--card);box-shadow:0 24px 80px #0006}
+.tag{display:inline-block;padding:7px 12px;border-radius:30px;background:#8b7cff22;color:#b9b0ff;font-size:13px}
+h1{font-size:clamp(28px,6vw,42px);margin:22px 0 12px}p{color:var(--muted);line-height:2}
+.status{display:flex;align-items:center;gap:10px;margin:26px 0;padding:16px;border-radius:16px;background:#ffffff09}
+.dot{width:10px;height:10px;border-radius:50%;background:#48d597;box-shadow:0 0 14px #48d597}
+.actions{display:flex;flex-wrap:wrap;gap:12px}button{border:0;border-radius:13px;padding:13px 18px;font:inherit;cursor:pointer;background:var(--accent);color:white}button.secondary{background:#ffffff12}.count{margin-top:20px;color:var(--muted);font-size:14px}footer{margin-top:30px;color:#77809b;font-size:12px}
+</style></head>
+<body><main>
+<span class="tag">اولین تست انتشار</span><h1>سایت با موفقیت ساخته شد؟ 🚀</h1>
+<p>این یک صفحه آزمایشی است تا اتصال GitHub به Render و انتشار خودکار سایت را بررسی کنیم.</p>
+<div class="status"><span class="dot"></span><span>صفحه بارگذاری شده و JavaScript فعال است.</span></div>
+<div class="actions"><button id="clickBtn">کلیک کن</button><button class="secondary" id="themeBtn">تغییر رنگ صفحه</button></div>
+<div class="count" id="count">تعداد کلیک‌ها: ۰</div><footer>Render Test Site · HTML / CSS / JavaScript</footer>
+</main><script>
+let clicks=0,alt=false;const count=document.getElementById('count');
+document.getElementById('clickBtn').addEventListener('click',()=>{clicks++;count.textContent='تعداد کلیک‌ها: '+new Intl.NumberFormat('fa-IR').format(clicks)});
+document.getElementById('themeBtn').addEventListener('click',()=>{alt=!alt;document.documentElement.style.setProperty('--accent',alt?'#20b8a6':'#8b7cff');document.body.style.background=alt?'radial-gradient(circle at 80% 10%,#16433f 0,transparent 38%),#101321':'radial-gradient(circle at 20% 10%,#29234d 0,transparent 35%),#101321'});
+</script></body></html>
