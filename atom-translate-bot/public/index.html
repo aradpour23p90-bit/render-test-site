@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#ffffff"><title>Atom Translate</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{color-scheme:light;--blue:#1a73e8;--ink:#202124;--muted:#5f6368;--line:#dadce0;--soft:#f8f9fa}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font-family:Arial,"Noto Sans Arabic",sans-serif}
+.top{height:64px;display:flex;align-items:center;gap:12px;padding:0 18px;border-bottom:1px solid #eee}
+.logo{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#e8f0fe;color:var(--blue);font-size:20px}
+.brand{font-size:20px;font-weight:600;letter-spacing:-.4px}.brand span{color:var(--blue)}
+main{max-width:980px;margin:26px auto;padding:0 18px}
+.tabs{display:flex;gap:8px;margin-bottom:18px}.tab{border:1px solid var(--line);border-radius:8px;padding:10px 15px;background:white;color:var(--muted);font-size:14px}.tab.active{color:var(--blue);border-color:#a8c7fa;background:#f4f8ff}
+.langbar{display:grid;grid-template-columns:1fr 48px 1fr;align-items:center;border:1px solid var(--line);border-radius:12px 12px 0 0;overflow:hidden}
+.lang{height:58px;border:0;background:white;text-align:center;font-size:15px;color:var(--ink);padding:0 8px;min-width:0}
+.swap{height:58px;border:0;border-inline:1px solid var(--line);background:white;color:var(--muted);font-size:21px}
+.panels{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;overflow:hidden}
+.panel{min-height:220px;padding:16px;position:relative}.panel+ .panel{border-right:1px solid var(--line)}
+textarea{width:100%;height:150px;resize:vertical;border:0;outline:0;font:20px/1.7 Arial,sans-serif;color:var(--ink);background:transparent}
+textarea::placeholder{color:#9aa0a6}.out{font-size:20px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;min-height:150px}
+.count{font-size:12px;color:#80868b;position:absolute;bottom:12px;left:15px;direction:ltr}
+.tools{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap}
+.primary{border:0;border-radius:8px;background:var(--blue);color:white;padding:13px 24px;font-size:15px;font-weight:600;min-width:130px}
+.iconbtn{border:1px solid var(--line);background:white;border-radius:50%;width:40px;height:40px;color:var(--muted);font-size:17px}
+.status{font-size:13px;color:var(--muted);min-height:24px;margin-top:12px}
+.note{font-size:12px;color:#80868b;line-height:1.8;margin-top:30px}
+.footer{display:flex;justify-content:center;gap:20px;color:#80868b;font-size:12px;margin:40px 0 20px}
+select{appearance:none}
+@media(max-width:620px){main{margin:18px auto;padding:0 12px}.panels{grid-template-columns:1fr}.panel{min-height:175px}.panel+ .panel{border-right:0;border-top:1px solid var(--line)}textarea,.out{height:112px;min-height:112px;font-size:18px}.lang{font-size:13px}.top{height:58px}.brand{font-size:18px}}
+</style></head>
+<body>
+<header class="top"><div class="logo">文</div><div class="brand">Atom <span>Translate</span></div></header>
+<main>
+<div class="tabs"><button class="tab active" type="button">ترجمه متن</button><button class="tab" type="button" id="clearTop">پاک‌کردن متن</button></div>
+<div class="langbar">
+<select class="lang" id="source"><option value="auto">تشخیص زبان</option><option value="fa">🇮🇷 فارسی</option><option value="en">🇬🇧 انگلیسی</option><option value="ru">🇷🇺 روسی</option></select>
+<button class="swap" id="swap" title="جابه‌جایی زبان‌ها">⇄</button>
+<select class="lang" id="target"><option value="en">🇬🇧 انگلیسی</option><option value="fa">🇮🇷 فارسی</option><option value="ru">🇷🇺 روسی</option></select>
+</div>
+<div class="panels">
+<section class="panel"><textarea id="input" maxlength="4500" placeholder="متن را برای ترجمه وارد کنید..." spellcheck="false"></textarea><div class="count" id="count">0 / 4500</div></section>
+<section class="panel"><div class="out" id="output" aria-live="polite">ترجمه</div><button class="iconbtn" id="copy" title="کپی ترجمه" style="position:absolute;bottom:10px;right:12px">▢</button></section>
+</div>
+<div class="tools"><button class="primary" id="translate">ترجمه</button><button class="iconbtn" id="clear" title="پاک‌کردن">⌫</button><button class="iconbtn" id="speak" title="خواندن ترجمه">🔊</button></div>
+<div class="status" id="status">برای شروع، متن را وارد کنید.</div>
+<p class="note">Atom Translate برای ترجمه فارسی، انگلیسی و روسی طراحی شده است. ترجمه‌ها از سرویس آنلاین MyMemory دریافت می‌شوند و ممکن است با Google Translate تفاوت داشته باشند.</p>
+<div class="footer"><span>Atom Translate</span><span>نسخه آزمایشی</span></div>
+</main>
+<script>
+const tg=window.Telegram?.WebApp;
+if(tg){tg.ready();tg.expand();tg.setHeaderColor?.("#ffffff");tg.setBackgroundColor?.("#ffffff")}
+const $=id=>document.getElementById(id);
+const input=$("input"),output=$("output"),source=$("source"),target=$("target"),status=$("status");
+const labels={fa:"فارسی",en:"انگلیسی",ru:"روسی"};
+input.addEventListener("input",()=>$("count").textContent=input.value.length+" / 4500");
+$("swap").onclick=()=>{
+ if(source.value==="auto"){status.textContent="برای جابه‌جایی، ابتدا زبان مبدأ را مشخص کنید.";return}
+ const old=source.value;source.value=target.value;target.value=old;
+ const oldText=input.value;input.value=output.textContent==="ترجمه"?"":output.textContent;output.textContent=oldText||"ترجمه";
+ $("count").textContent=input.value.length+" / 4500";
+};
+async function translate(){
+ const text=input.value.trim();if(!text){status.textContent="ابتدا متنی وارد کنید.";return}
+ if(!tg?.initData){status.textContent="مینی‌اپ را از داخل ربات تلگرام باز کنید.";return}
+ $("translate").disabled=true;$("translate").textContent="در حال ترجمه…";status.textContent="در حال دریافت ترجمه…";output.textContent="";
+ try{
+  const response=await fetch("/api/translate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text,source:source.value,target:target.value,initData:tg.initData})});
+  const data=await response.json();if(!response.ok)throw new Error(data.error||"ترجمه انجام نشد.");
+  output.textContent=data.translatedText;
+  if(source.value==="auto")source.options[0].text="تشخیص داده شد: "+data.sourceName;
+  status.textContent=data.sourceName+" ← "+data.targetName;
+ }catch(e){output.textContent="";status.textContent=e.message}
+ finally{$("translate").disabled=false;$("translate").textContent="ترجمه"}
+}
+$("translate").onclick=translate;
+function clearAll(){input.value="";output.textContent="ترجمه";$("count").textContent="0 / 4500";status.textContent="متن پاک شد.";source.options[0].text="تشخیص زبان"}
+$("clear").onclick=clearAll;$("clearTop").onclick=clearAll;
+$("copy").onclick=async()=>{if(!output.textContent||output.textContent==="ترجمه")return;try{await navigator.clipboard.writeText(output.textContent);status.textContent="ترجمه کپی شد."}catch{status.textContent="امکان کپی خودکار وجود ندارد."}};
+$("speak").onclick=()=>{if(!output.textContent||output.textContent==="ترجمه")return;const u=new SpeechSynthesisUtterance(output.textContent);u.lang=target.value==="fa"?"fa-IR":target.value==="ru"?"ru-RU":"en-US";speechSynthesis.cancel();speechSynthesis.speak(u)};
+</script></body></html>
