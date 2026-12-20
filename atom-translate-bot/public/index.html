@@ -2,80 +2,70 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#ffffff"><title>Atom Translate</title>
+<meta name="theme-color" content="#11111b"><title>LifeVerse</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-:root{color-scheme:light;--blue:#1a73e8;--ink:#202124;--muted:#5f6368;--line:#dadce0;--soft:#f8f9fa}
-*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font-family:Arial,"Noto Sans Arabic",sans-serif}
-.top{height:64px;display:flex;align-items:center;gap:12px;padding:0 18px;border-bottom:1px solid #eee}
-.logo{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#e8f0fe;color:var(--blue);font-size:20px}
-.brand{font-size:20px;font-weight:600;letter-spacing:-.4px}.brand span{color:var(--blue)}
-main{max-width:980px;margin:26px auto;padding:0 18px}
-.tabs{display:flex;gap:8px;margin-bottom:18px}.tab{border:1px solid var(--line);border-radius:8px;padding:10px 15px;background:white;color:var(--muted);font-size:14px}.tab.active{color:var(--blue);border-color:#a8c7fa;background:#f4f8ff}
-.langbar{display:grid;grid-template-columns:1fr 48px 1fr;align-items:center;border:1px solid var(--line);border-radius:12px 12px 0 0;overflow:hidden}
-.lang{height:58px;border:0;background:white;text-align:center;font-size:15px;color:var(--ink);padding:0 8px;min-width:0}
-.swap{height:58px;border:0;border-inline:1px solid var(--line);background:white;color:var(--muted);font-size:21px}
-.panels{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;overflow:hidden}
-.panel{min-height:220px;padding:16px;position:relative}.panel+ .panel{border-right:1px solid var(--line)}
-textarea{width:100%;height:150px;resize:vertical;border:0;outline:0;font:20px/1.7 Arial,sans-serif;color:var(--ink);background:transparent}
-textarea::placeholder{color:#9aa0a6}.out{font-size:20px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;min-height:150px}
-.count{font-size:12px;color:#80868b;position:absolute;bottom:12px;left:15px;direction:ltr}
-.tools{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap}
-.primary{border:0;border-radius:8px;background:var(--blue);color:white;padding:13px 24px;font-size:15px;font-weight:600;min-width:130px}
-.iconbtn{border:1px solid var(--line);background:white;border-radius:50%;width:40px;height:40px;color:var(--muted);font-size:17px}
-.status{font-size:13px;color:var(--muted);min-height:24px;margin-top:12px}
-.note{font-size:12px;color:#80868b;line-height:1.8;margin-top:30px}
-.footer{display:flex;justify-content:center;gap:20px;color:#80868b;font-size:12px;margin:40px 0 20px}
-select{appearance:none}
-@media(max-width:620px){main{margin:18px auto;padding:0 12px}.panels{grid-template-columns:1fr}.panel{min-height:175px}.panel+ .panel{border-right:0;border-top:1px solid var(--line)}textarea,.out{height:112px;min-height:112px;font-size:18px}.lang{font-size:13px}.top{height:58px}.brand{font-size:18px}}
+:root{color-scheme:dark;--bg:#101018;--panel:#1a1a27;--panel2:#222235;--line:#303047;--text:#f4f2ff;--muted:#a5a2bd;--violet:#9b8cff;--cyan:#62d8d0;--gold:#f3c86a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -15%,#39305d 0,transparent 45%),var(--bg);color:var(--text);font-family:Arial,"Noto Sans Arabic",sans-serif;min-height:100vh}
+header{padding:20px 18px 12px;display:flex;align-items:center;justify-content:space-between}.brand{font-size:21px;font-weight:800;letter-spacing:.3px}.brand b{color:var(--violet)}.tag{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:6px 9px;border-radius:20px}
+main{max-width:760px;margin:auto;padding:8px 14px 40px}.welcome{padding:20px;border:1px solid #49416e;border-radius:20px;background:linear-gradient(130deg,#282341,#1b1b2b 75%);position:relative;overflow:hidden}.welcome:after{content:"✦";position:absolute;left:22px;top:15px;font-size:64px;color:#a89cff30}.eyebrow{color:var(--cyan);font-size:12px}.welcome h1{font-size:23px;margin:9px 0}.welcome p{color:#c6c2da;font-size:13px;line-height:1.9;margin:0}
+.profile{display:flex;align-items:center;gap:13px;margin:18px 2px}.avatar{width:54px;height:54px;border-radius:17px;background:linear-gradient(145deg,#8c7cff,#4b438b);display:grid;place-items:center;font-size:25px}.name{font-size:17px;font-weight:700}.sub{color:var(--muted);font-size:12px;margin-top:5px}.level{margin-right:auto;text-align:left;color:var(--gold);font-size:12px}
+.section{font-size:14px;font-weight:700;margin:22px 2px 12px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat,.wallet,.feature{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:13px}.stathead{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}.num{font-size:18px;font-weight:700;margin:9px 0}.bar{height:6px;border-radius:9px;background:#303044;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,#7f73e8,#62d8d0);border-radius:9px}
+.wallets{display:grid;grid-template-columns:1fr 1fr;gap:10px}.wallet{display:flex;align-items:center;gap:10px}.coin{font-size:22px}.amount{font-weight:700;font-size:17px}.small{color:var(--muted);font-size:11px;margin-top:4px}
+.features{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.feature{min-height:83px}.feature strong{display:block;font-size:13px;margin:8px 0 4px}.feature span{font-size:11px;color:var(--muted)}.feature .ico{font-size:20px}
+.notice{margin-top:16px;padding:13px 14px;border:1px solid #4b426f;background:#211e34;border-radius:13px;color:#c9c3e8;font-size:12px;line-height:1.8}.status{color:var(--muted);font-size:12px;text-align:center;padding:16px 5px;line-height:1.8}
+button{font:inherit} .retry{background:#7668d9;color:white;border:0;border-radius:10px;padding:9px 15px;margin-top:8px}
+@media(min-width:600px){.stats{grid-template-columns:repeat(3,1fr)}.features{grid-template-columns:repeat(3,1fr)}}
 </style></head>
 <body>
-<header class="top"><div class="logo">文</div><div class="brand">Atom <span>Translate</span></div></header>
+<header><div class="brand">LIFE<b>VERSE</b></div><div class="tag">ALPHA · فصل اول</div></header>
 <main>
-<div class="tabs"><button class="tab active" type="button">ترجمه متن</button><button class="tab" type="button" id="clearTop">پاک‌کردن متن</button></div>
-<div class="langbar">
-<select class="lang" id="source"><option value="auto">تشخیص زبان</option><option value="fa">🇮🇷 فارسی</option><option value="en">🇬🇧 انگلیسی</option><option value="ru">🇷🇺 روسی</option></select>
-<button class="swap" id="swap" title="جابه‌جایی زبان‌ها">⇄</button>
-<select class="lang" id="target"><option value="en">🇬🇧 انگلیسی</option><option value="fa">🇮🇷 فارسی</option><option value="ru">🇷🇺 روسی</option></select>
-</div>
-<div class="panels">
-<section class="panel"><textarea id="input" maxlength="4500" placeholder="متن را برای ترجمه وارد کنید..." spellcheck="false"></textarea><div class="count" id="count">0 / 4500</div></section>
-<section class="panel"><div class="out" id="output" aria-live="polite">ترجمه</div><button class="iconbtn" id="copy" title="کپی ترجمه" style="position:absolute;bottom:10px;right:12px">▢</button></section>
-</div>
-<div class="tools"><button class="primary" id="translate">ترجمه</button><button class="iconbtn" id="clear" title="پاک‌کردن">⌫</button><button class="iconbtn" id="speak" title="خواندن ترجمه">🔊</button></div>
-<div class="status" id="status">برای شروع، متن را وارد کنید.</div>
-<p class="note">Atom Translate برای ترجمه فارسی، انگلیسی و روسی طراحی شده است. ترجمه‌ها از سرویس آنلاین MyMemory دریافت می‌شوند و ممکن است با Google Translate تفاوت داشته باشند.</p>
-<div class="footer"><span>Atom Translate</span><span>نسخه آزمایشی</span></div>
+<section class="welcome"><div class="eyebrow">دنیای تو، انتخاب‌های تو</div><h1>زندگی تازه‌ات از اینجا شروع می‌شود.</h1><p>شخصیتت را بساز، مهارت یاد بگیر، کار کن، دارایی جمع کن و در شهرهای دنیای LifeVerse پیشرفت کن.</p></section>
+<section class="profile"><div class="avatar">👤</div><div><div class="name" id="name">بازیکن مهمان</div><div class="sub" id="username">در حال اتصال به حساب تلگرام…</div></div><div class="level">LVL <b id="level">1</b></div></section>
+<div class="section">وضعیت شخصیت</div>
+<section class="stats">
+<div class="stat"><div class="stathead"><span>⚡ انرژی</span><span id="energy-v">—</span></div><div class="num">انرژی</div><div class="bar"><div class="fill" id="energy"></div></div></div>
+<div class="stat"><div class="stathead"><span>❤ سلامتی</span><span id="health-v">—</span></div><div class="num">سلامتی</div><div class="bar"><div class="fill" id="health"></div></div></div>
+<div class="stat"><div class="stathead"><span>☀ شادی</span><span id="happiness-v">—</span></div><div class="num">شادمانی</div><div class="bar"><div class="fill" id="happiness"></div></div></div>
+<div class="stat"><div class="stathead"><span>🧠 هوش</span><span id="intelligence-v">—</span></div><div class="num">هوش</div><div class="bar"><div class="fill" id="intelligence"></div></div></div>
+<div class="stat"><div class="stathead"><span>🌪 استرس</span><span id="stress-v">—</span></div><div class="num">استرس</div><div class="bar"><div class="fill" id="stress"></div></div></div>
+<div class="stat"><div class="stathead"><span>🍽 گرسنگی</span><span id="hunger-v">—</span></div><div class="num">گرسنگی</div><div class="bar"><div class="fill" id="hunger"></div></div></div>
+</section>
+<div class="section">کیف پول</div><section class="wallets">
+<div class="wallet"><div class="coin">🪙</div><div><div class="amount" id="cash">—</div><div class="small">پول نقد</div></div></div>
+<div class="wallet"><div class="coin">🏦</div><div><div class="amount" id="bank">—</div><div class="small">موجودی بانک</div></div></div>
+</section>
+<div class="section">جهان بازی</div><section class="features">
+<div class="feature"><div class="ico">💼</div><strong>شغل و حرفه</strong><span>مسیر شغلی و درآمد</span></div>
+<div class="feature"><div class="ico">🎓</div><strong>آموزش و مهارت</strong><span>یادگیری و ارتقای توانایی</span></div>
+<div class="feature"><div class="ico">🏙️</div><strong>شهرها</strong><span>زندگی در شهرهای گروهی</span></div>
+<div class="feature"><div class="ico">🏡</div><strong>دارایی و خانه</strong><span>ساختن زندگی و سرمایه</span></div>
+<div class="feature"><div class="ico">🤝</div><strong>روابط اجتماعی</strong><span>دوستی و خانواده</span></div>
+<div class="feature"><div class="ico">🎯</div><strong>ماموریت‌ها</strong><span>هدف‌ها و دستاوردها</span></div>
+</section>
+<div class="notice" id="notice">در حال ساخت پروفایل و همگام‌سازی اطلاعات بازی…</div>
+<div class="status" id="status">اتصال امن از طریق تلگرام</div>
 </main>
 <script>
 const tg=window.Telegram?.WebApp;
-if(tg){tg.ready();tg.expand();tg.setHeaderColor?.("#ffffff");tg.setBackgroundColor?.("#ffffff")}
-const $=id=>document.getElementById(id);
-const input=$("input"),output=$("output"),source=$("source"),target=$("target"),status=$("status");
-const labels={fa:"فارسی",en:"انگلیسی",ru:"روسی"};
-input.addEventListener("input",()=>$("count").textContent=input.value.length+" / 4500");
-$("swap").onclick=()=>{
- if(source.value==="auto"){status.textContent="برای جابه‌جایی، ابتدا زبان مبدأ را مشخص کنید.";return}
- const old=source.value;source.value=target.value;target.value=old;
- const oldText=input.value;input.value=output.textContent==="ترجمه"?"":output.textContent;output.textContent=oldText||"ترجمه";
- $("count").textContent=input.value.length+" / 4500";
-};
-async function translate(){
- const text=input.value.trim();if(!text){status.textContent="ابتدا متنی وارد کنید.";return}
- if(!tg?.initData){status.textContent="مینی‌اپ را از داخل ربات تلگرام باز کنید.";return}
- $("translate").disabled=true;$("translate").textContent="در حال ترجمه…";status.textContent="در حال دریافت ترجمه…";output.textContent="";
+if(tg){tg.ready();tg.expand();tg.setHeaderColor?.("#101018");tg.setBackgroundColor?.("#101018")}
+const fmt=n=>Number(n||0).toLocaleString("fa-IR");
+function setStat(key,value,max=100){document.getElementById(key+"-v").textContent=fmt(value);document.getElementById(key).style.width=Math.max(0,Math.min(100,Number(value)/max*100))+"%"}
+async function load(){
+ if(!tg?.initData){document.getElementById("notice").textContent="برای ورود، این مینی‌اپ را از داخل ربات تلگرام باز کن.";document.getElementById("status").textContent="ورود تلگرام شناسایی نشد.";return}
  try{
-  const response=await fetch("/api/translate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text,source:source.value,target:target.value,initData:tg.initData})});
-  const data=await response.json();if(!response.ok)throw new Error(data.error||"ترجمه انجام نشد.");
-  output.textContent=data.translatedText;
-  if(source.value==="auto")source.options[0].text="تشخیص داده شد: "+data.sourceName;
-  status.textContent=data.sourceName+" ← "+data.targetName;
- }catch(e){output.textContent="";status.textContent=e.message}
- finally{$("translate").disabled=false;$("translate").textContent="ترجمه"}
+  const r=await fetch("/api/profile",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({initData:tg.initData})});
+  const d=await r.json();if(!r.ok)throw new Error(d.error||"خطا در اتصال");
+  document.getElementById("name").textContent=d.player.display_name;
+  document.getElementById("username").textContent=d.player.username?"@"+d.player.username:"بازیکن LifeVerse";
+  document.getElementById("level").textContent=fmt(d.stats.level);
+  ["energy","health","happiness","stress","hunger"].forEach(k=>setStat(k,d.stats[k]));
+  setStat("intelligence",d.stats.intelligence,1000);
+  document.getElementById("cash").textContent=fmt(d.wallet.cash)+" 🪙";
+  document.getElementById("bank").textContent=fmt(d.wallet.bank)+" 🪙";
+  document.getElementById("notice").textContent="پروفایل تو با موفقیت ساخته و در پایگاه داده ذخیره شد. امکانات بازی به‌صورت مرحله‌ای فعال می‌شوند.";
+  document.getElementById("status").textContent="اتصال برقرار است · داده‌ها از Supabase بارگذاری شدند";
+ }catch(e){document.getElementById("notice").textContent=e.message+" اگر تازه راه‌اندازی شده، تنظیم محرمانه اتصال بازی باید در Supabase ثبت شود.";document.getElementById("status").textContent="اتصال به پروفایل کامل نشد."}
 }
-$("translate").onclick=translate;
-function clearAll(){input.value="";output.textContent="ترجمه";$("count").textContent="0 / 4500";status.textContent="متن پاک شد.";source.options[0].text="تشخیص زبان"}
-$("clear").onclick=clearAll;$("clearTop").onclick=clearAll;
-$("copy").onclick=async()=>{if(!output.textContent||output.textContent==="ترجمه")return;try{await navigator.clipboard.writeText(output.textContent);status.textContent="ترجمه کپی شد."}catch{status.textContent="امکان کپی خودکار وجود ندارد."}};
-$("speak").onclick=()=>{if(!output.textContent||output.textContent==="ترجمه")return;const u=new SpeechSynthesisUtterance(output.textContent);u.lang=target.value==="fa"?"fa-IR":target.value==="ru"?"ru-RU":"en-US";speechSynthesis.cancel();speechSynthesis.speak(u)};
+load();
 </script></body></html>
